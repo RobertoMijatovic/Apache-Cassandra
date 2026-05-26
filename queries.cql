@@ -429,3 +429,568 @@ WHERE korisnik_id = 33333333-3333-3333-3333-333333333333;
 SELECT AVG(ukupno)
 FROM narudzbe
 WHERE korisnik_id = 33333333-3333-3333-3333-333333333333;
+
+-- ZAVRŠNI ZADATAK — ONLINE TEČAJEVI
+-- Kreiranje tablica
+
+
+CREATE TABLE tecaj (
+  tecaj_id UUID PRIMARY KEY,
+  naziv TEXT,
+  instruktor TEXT,
+  kategorija TEXT,
+  cijena DECIMAL,
+  trajanje_sati INT
+);
+
+
+CREATE TABLE upis (
+  student_id UUID,
+  tecaj_id UUID,
+  datum_upisa TIMESTAMP,
+  napredak INT,
+  status TEXT,
+  PRIMARY KEY (student_id, tecaj_id)
+);
+
+
+CREATE TABLE lekcija (
+  tecaj_id UUID,
+  redni_broj INT,
+  naslov TEXT,
+  trajanje_min INT,
+  sadrzaj_url TEXT,
+  PRIMARY KEY (tecaj_id, redni_broj)
+);
+
+-- INSERT tablice tecaj
+
+INSERT INTO tecaj (
+  tecaj_id,
+  naziv,
+  instruktor,
+  kategorija,
+  cijena,
+  trajanje_sati
+)
+VALUES (
+  10000000-0000-0000-0000-000000000001,
+  'Java Programming',
+  'Ivan Horvat',
+  'programiranje',
+  199.99,
+  40
+);
+
+INSERT INTO tecaj (
+  tecaj_id,
+  naziv,
+  instruktor,
+  kategorija,
+  cijena,
+  trajanje_sati
+)
+VALUES (
+  10000000-0000-0000-0000-000000000002,
+  'Python za početnike',
+  'Marko Marić',
+  'programiranje',
+  149.99,
+  30
+);
+
+INSERT INTO tecaj (
+  tecaj_id,
+  naziv,
+  instruktor,
+  kategorija,
+  cijena,
+  trajanje_sati
+)
+VALUES (
+  10000000-0000-0000-0000-000000000003,
+  'UI UX Dizajn',
+  'Ana Kovač',
+  'dizajn',
+  179.99,
+  25
+);
+
+INSERT INTO tecaj (
+  tecaj_id,
+  naziv,
+  instruktor,
+  kategorija,
+  cijena,
+  trajanje_sati
+)
+VALUES (
+  10000000-0000-0000-0000-000000000004,
+  'Digitalni Marketing',
+  'Petar Jurić',
+  'marketing',
+  129.99,
+  20
+);
+
+INSERT INTO tecaj (
+  tecaj_id,
+  naziv,
+  instruktor,
+  kategorija,
+  cijena,
+  trajanje_sati
+)
+VALUES (
+  10000000-0000-0000-0000-000000000005,
+  'Data Science',
+  'Maja Perić',
+  'analitika',
+  299.99,
+  50
+);
+
+-- INSERT tablice upisa
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000001,
+  10000000-0000-0000-0000-000000000001,
+  toTimestamp(now()),
+  40,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000001,
+  10000000-0000-0000-0000-000000000002,
+  toTimestamp(now()),
+  70,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000001,
+  10000000-0000-0000-0000-000000000003,
+  toTimestamp(now()),
+  100,
+  'zavrsen'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000002,
+  10000000-0000-0000-0000-000000000001,
+  toTimestamp(now()),
+  20,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000002,
+  10000000-0000-0000-0000-000000000004,
+  toTimestamp(now()),
+  55,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000002,
+  10000000-0000-0000-0000-000000000005,
+  toTimestamp(now()),
+  80,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000003,
+  10000000-0000-0000-0000-000000000002,
+  toTimestamp(now()),
+  15,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000003,
+  10000000-0000-0000-0000-000000000003,
+  toTimestamp(now()),
+  45,
+  'aktivan'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000003,
+  10000000-0000-0000-0000-000000000004,
+  toTimestamp(now()),
+  90,
+  'zavrsen'
+);
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000003,
+  10000000-0000-0000-0000-000000000005,
+  toTimestamp(now()),
+  60,
+  'aktivan'
+);
+
+-- INSERT tablice lekcija
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000001,
+  1,
+  'Uvod u Javu',
+  20,
+  'https://example.com/java1'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000001,
+  2,
+  'Varijable i tipovi',
+  30,
+  'https://example.com/java2'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000001,
+  3,
+  'Petlje',
+  35,
+  'https://example.com/java3'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000002,
+  1,
+  'Python osnove',
+  25,
+  'https://example.com/python1'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000002,
+  2,
+  'Liste i tuple',
+  30,
+  'https://example.com/python2'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000002,
+  3,
+  'Funkcije',
+  40,
+  'https://example.com/python3'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000003,
+  1,
+  'Uvod u UI UX',
+  20,
+  'https://example.com/uiux1'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000003,
+  2,
+  'Wireframe',
+  25,
+  'https://example.com/uiux2'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000003,
+  3,
+  'Prototyping',
+  30,
+  'https://example.com/uiux3'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000004,
+  1,
+  'SEO osnove',
+  20,
+  'https://example.com/marketing1'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000004,
+  2,
+  'Google Ads',
+  30,
+  'https://example.com/marketing2'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000004,
+  3,
+  'Facebook kampanje',
+  40,
+  'https://example.com/marketing3'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000005,
+  1,
+  'Data analiza',
+  35,
+  'https://example.com/ds1'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000005,
+  2,
+  'Machine Learning',
+  45,
+  'https://example.com/ds2'
+);
+
+INSERT INTO lekcija (
+  tecaj_id,
+  redni_broj,
+  naslov,
+  trajanje_min,
+  sadrzaj_url
+)
+VALUES (
+  10000000-0000-0000-0000-000000000005,
+  3,
+  'Vizualizacija podataka',
+  30,
+  'https://example.com/ds3'
+);
+
+-- SELECT lekcija tečaja
+
+SELECT *
+FROM lekcija
+WHERE tecaj_id = 10000000-0000-0000-0000-000000000001;
+
+
+-- SELECT tečajeva studenta
+
+SELECT *
+FROM upis
+WHERE student_id = 20000000-0000-0000-0000-000000000001;
+
+
+-- UPDATE napretka
+
+UPDATE upis
+SET napredak = 80
+WHERE student_id = 20000000-0000-0000-0000-000000000001
+AND tecaj_id = 10000000-0000-0000-0000-000000000001;
+
+
+-- TTL trial pristup
+
+INSERT INTO upis (
+  student_id,
+  tecaj_id,
+  datum_upisa,
+  napredak,
+  status
+)
+VALUES (
+  20000000-0000-0000-0000-000000000004,
+  10000000-0000-0000-0000-000000000002,
+  toTimestamp(now()),
+  0,
+  'trial'
+)
+USING TTL 604800;
+
+
+-- MATERIALIZED VIEW
+
+CREATE MATERIALIZED VIEW tecaj_po_kategoriji AS
+SELECT *
+FROM tecaj
+WHERE kategorija IS NOT NULL
+AND tecaj_id IS NOT NULL
+PRIMARY KEY (kategorija, tecaj_id);
+
+
+SELECT *
+FROM tecaj_po_kategoriji
+WHERE kategorija = 'programiranje';
+
+
+-- AGREGACIJE
+
+SELECT COUNT(*)
+FROM upis
+WHERE student_id = 20000000-0000-0000-0000-000000000001;
+
+SELECT AVG(napredak)
+FROM upis
+WHERE student_id = 20000000-0000-0000-0000-000000000001;

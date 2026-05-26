@@ -44,3 +44,13 @@ Secondary Index koristi se za jednostavno filtriranje po stupcima male kardinaln
 
 ## Napomena za Materialized View
 Materialized View nije bilo moguće omogućiti u lokalnom Docker Cassandra 5 okruženju jer je funkcionalnost po defaultu onemogućena u službenom Docker image-u bez dodatne konfiguracije cassandra.yaml datoteke. Da bi ga omogućio potrebno je izbrisati kontenjer i kreirati ga i odraditi sve od početka.
+
+
+# Završni zadatak — Online tečajevi
+
+## Zašto koristiti Cassandru umjesto PostgreSQL-a?
+Cassandru bih koristio za platformu online tečajeva u situacijama kada sustav ima velik broj korisnika i vrlo visok write throughput, primjerice milijune događaja poput upisa, napretka studenata i pregleda lekcija. Cassandra je pogodna za globalno distribuirane sustave gdje podaci moraju biti dostupni u više data centara bez jedne točke kvara.
+
+TTL funkcionalnost korisna je za automatsko isticanje trial pristupa tečajevima bez potrebe za dodatnim cron poslovima ili ručnim brisanjem podataka. Cassandra također omogućuje horizontalno skaliranje dodavanjem novih nodova bez značajnog downtime-a.
+
+Za razliku od PostgreSQL-a, Cassandra nije fokusirana na kompleksne JOIN upite i relacijski model, nego na vrlo brzo pisanje i čitanje podataka po unaprijed definiranim pristupnim obrascima. PostgreSQL bi bio bolji izbor za sustave s mnogo relacija i kompleksnih transakcija, dok je Cassandra bolja za distribuirane sustave s ogromnim količinama podataka i velikim brojem simultanih korisnika.
